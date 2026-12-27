@@ -40,3 +40,21 @@ npm test
 This block serves one goal: AI product frontends and industry dashboards
 that a factory owner can trust, where a unit mix-up or a silently dropped
 sensor kind is a compile error, not a production incident.
+
+## Day 49: Work-Order State Machine
+
+[`src/work-order.ts`](src/work-order.ts) - the maintenance product core a
+client actually pays for, as a typed state machine. Illegal transitions
+(closing a job that was never started, touching completed work) are refused
+with a typed error naming the allowed moves, required fields are validated
+per event, every accepted transition lands in an immutable audit trail, and
+the discriminated event union plus `assertNever`-style exhaustiveness means
+adding a state breaks the build at every switch that forgot it. Strict mode,
+no `any`. Tests in `tests/work-order.test.ts`, 5 of 5 passing.
+
+![Day 49 actual test output](docs/screenshots/day-49-output.svg)
+
+```bash
+npm install
+npm test
+```
